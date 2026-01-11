@@ -293,7 +293,7 @@ Remove all Intel-specific code paths from Swift frontend.
 | Property | Value |
 |----------|-------|
 | **ID** | G2.3 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[x] DONE` |
 | **Estimated Time** | 3 hours |
 | **Prerequisites** | None |
 | **Deliverable** | New Swift file in `macos/Sources/Helpers/` |
