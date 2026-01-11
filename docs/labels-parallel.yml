@@ -1,0 +1,67 @@
+# Minimal label set for Ghostty M2 parallel development
+# Import with gh/label tools or create manually in GitHub UI.
+
+labels:
+  # Teams
+  - name: "team/alpha"
+    color: "0E8A16"
+    description: "Team Alpha (Infra & Build)"
+  - name: "team/beta"
+    color: "1D76DB"
+    description: "Team Beta (Core Zig Pruning)"
+  - name: "team/gamma"
+    color: "5319E7"
+    description: "Team Gamma (Frontend & Integration)"
+
+  # Waves
+  - name: "wave/1"
+    color: "BFDADC"
+    description: "Wave 1"
+  - name: "wave/2"
+    color: "C5DEF5"
+    description: "Wave 2"
+  - name: "wave/3"
+    color: "F9D0C4"
+    description: "Wave 3 (optional)"
+
+  # Types
+  - name: "type/delete"
+    color: "D93F0B"
+    description: "Hard Delete / removal work"
+  - name: "type/quarantine"
+    color: "FBCA04"
+    description: "Quarantine entry/exit work"
+  - name: "type/interface"
+    color: "0052CC"
+    description: "Frozen surface / interface change"
+  - name: "type/build"
+    color: "0E8A16"
+    description: "Build system changes"
+  - name: "type/ci"
+    color: "0E8A16"
+    description: "CI changes"
+  - name: "type/frontend"
+    color: "5319E7"
+    description: "macOS SwiftUI / integration"
+  - name: "type/docs"
+    color: "D4C5F9"
+    description: "Documentation only"
+
+  # Risk
+  - name: "risk/high"
+    color: "B60205"
+    description: "High-risk change (needs extra scrutiny)"
+  - name: "risk/medium"
+    color: "FBCA04"
+    description: "Medium-risk change"
+  - name: "risk/low"
+    color: "0E8A16"
+    description: "Low-risk change"
+
+  # Ops
+  - name: "gate-fix"
+    color: "006B75"
+    description: "Fixing verify.sh / CI gate failures"
+  - name: "hotfix"
+    color: "E99695"
+    description: "Exception: may target main with approval"
