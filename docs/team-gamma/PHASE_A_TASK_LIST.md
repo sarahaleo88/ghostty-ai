@@ -314,7 +314,7 @@ Implement runtime detection of Rosetta 2 translation environment.
 | Property | Value |
 |----------|-------|
 | **ID** | G2.4 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[x] DONE` |
 | **Estimated Time** | 2 hours |
 | **Prerequisites** | None |
 | **Deliverable** | Code in `macos/Sources/Helpers/EnvironmentDiagnostics.swift` |

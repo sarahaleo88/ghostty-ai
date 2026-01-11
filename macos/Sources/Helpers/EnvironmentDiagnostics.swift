@@ -12,3 +12,19 @@ func isRunningUnderRosetta() -> Bool {
     return false
     #endif
 }
+
+/// Returns true if the current macOS version meets the minimum requirement.
+func isSupportedMacOSVersion(minimumMajor: Int = 14) -> Bool {
+    #if os(macOS)
+    let version = ProcessInfo.processInfo.operatingSystemVersion
+    return version.majorVersion >= minimumMajor
+    #else
+    return true
+    #endif
+}
+
+/// Returns the current macOS version as a human-readable string.
+func macOSVersionString() -> String {
+    let version = ProcessInfo.processInfo.operatingSystemVersion
+    return "\(version.majorVersion).\(version.minorVersion).\(version.patchVersion)"
+}
