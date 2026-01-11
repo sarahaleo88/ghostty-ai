@@ -16,8 +16,8 @@ pub const shadertoy = @import("renderer/shadertoy.zig");
 pub const Backend = @import("renderer/backend.zig").Backend;
 pub const GenericRenderer = @import("renderer/generic.zig").Renderer;
 pub const Metal = @import("renderer/Metal.zig");
-// pub const OpenGL = @import("renderer/OpenGL.zig");  // Removed: Linux only
-// pub const WebGL = @import("renderer/WebGL.zig");  // Removed: WASM only
+pub const OpenGL = @import("renderer/OpenGL.zig");
+pub const WebGL = @import("renderer/WebGL.zig");
 pub const Options = @import("renderer/Options.zig");
 pub const Thread = @import("renderer/Thread.zig");
 pub const State = @import("renderer/State.zig");
@@ -33,11 +33,10 @@ pub const cursorStyle = cursor.style;
 
 /// The implementation to use for the renderer. This is comptime chosen
 /// so that every build has exactly one renderer implementation.
-/// NOTE: OpenGL and WebGL have been removed (macOS Metal only)
 pub const Renderer = switch (build_config.renderer) {
     .metal => GenericRenderer(Metal),
-    // .opengl => GenericRenderer(OpenGL),  // Removed: Linux only
-    // .webgl => WebGL,  // Removed: WASM only
+    .opengl => GenericRenderer(OpenGL),
+    .webgl => WebGL,
 };
 
 /// The health status of a renderer. These must be shared across all

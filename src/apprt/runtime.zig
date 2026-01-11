@@ -7,17 +7,23 @@ pub const Runtime = enum {
     /// This is only useful if you're only interested in the lib only (macOS).
     none,
 
-    // Removed: GTK4 (Linux only)
-    // gtk,
+    /// GTK4. Rich windowed application. This uses a full GObject-based
+    /// approach to building the application.
+    gtk,
 
     pub fn default(target: std.Target) Runtime {
-        _ = target;
-        // macOS only: always use none (libghostty built by Xcode)
-        return .none;
+        return switch (target.os.tag) {
+            // The Linux and FreeBSD default is GTK because it is a full
+            // featured application.
+            .linux, .freebsd => .gtk,
+            // Otherwise, we do NONE so we don't create an exe and we create
+            // libghostty. On macOS, Xcode is used to build the app that links
+            // to libghostty.
+            else => .none,
+        };
     }
 };
 
 test {
     _ = Runtime;
 }
-

@@ -10,28 +10,12 @@ comptime {
     buildpkg.requireZig(minimumZigVersion);
 }
 
-/// ghostty-m2: Hard-locked target for macOS arm64 only
-/// This project only supports Apple Silicon Macs running macOS 14+
-const ghostty_m2_target = struct {
-    const cpu_arch = .aarch64;
-    const os_tag = .macos;
-};
-
 pub fn build(b: *std.Build) !void {
     // This defines all the available build options (e.g. `-D`). If you
     // want to know what options are available, you can run `--help` or
     // you can read `src/build/Config.zig`.
 
     const config = try buildpkg.Config.init(b, appVersion);
-
-    // ghostty-m2: Target hard lock validation
-    // This project only supports aarch64-macos (Apple Silicon)
-    if (config.target.result.cpu.arch != ghostty_m2_target.cpu_arch or
-        config.target.result.os.tag != ghostty_m2_target.os_tag)
-    {
-        @panic("ghostty-m2 only supports aarch64-macos (Apple Silicon). " ++
-            "Cross-compilation to other platforms is not supported.");
-    }
     const test_filters = b.option(
         [][]const u8,
         "test-filter",
@@ -73,8 +57,7 @@ pub fn build(b: *std.Build) !void {
 
     // Ghostty resources like terminfo, shell integration, themes, etc.
     const resources = try buildpkg.GhosttyResources.init(b, &config, &deps);
-    // i18n removed: GTK i18n only, macOS uses Xcode localization
-    // const i18n = if (config.i18n) try buildpkg.GhosttyI18n.init(b, &config) else null;
+    const i18n = if (config.i18n) try buildpkg.GhosttyI18n.init(b, &config) else null;
 
     // Ghostty executable, the actual runnable Ghostty program.
     const exe = try buildpkg.GhosttyExe.init(b, &config, &deps);
@@ -143,7 +126,7 @@ pub fn build(b: *std.Build) !void {
         if (config.emit_exe) {
             exe.install();
             resources.install();
-            // i18n removed: GTK only
+            if (i18n) |v| v.install();
         }
     } else {
         // Libghostty
@@ -177,7 +160,7 @@ pub fn build(b: *std.Build) !void {
             // The xcframework build always installs resources because our
             // macOS xcode project contains references to them.
             resources.install();
-            // i18n removed: GTK only
+            if (i18n) |v| v.install();
         }
 
         // Ghostty macOS app
@@ -187,7 +170,7 @@ pub fn build(b: *std.Build) !void {
             .{
                 .xcframework = &xcframework,
                 .docs = &docs,
-                // .i18n = if (i18n) |v| &v else null,  // Removed: GTK only
+                .i18n = if (i18n) |v| &v else null,
                 .resources = &resources,
             },
         );
@@ -231,7 +214,7 @@ pub fn build(b: *std.Build) !void {
                 .{
                     .xcframework = &xcframework_native,
                     .docs = &docs,
-                    // .i18n = if (i18n) |v| &v else null,  // Removed: GTK only
+                    .i18n = if (i18n) |v| &v else null,
                     .resources = &resources,
                 },
             );
@@ -327,11 +310,11 @@ pub fn build(b: *std.Build) !void {
         test_valgrind_step.dependOn(&valgrind_run.step);
     }
 
-    // update-translations removed: GTK i18n only
-    // if (i18n) |v| {
-    //     translations_step.dependOn(v.update_step);
-    // } else {
-    //     try translations_step.addError("cannot update translations when i18n is disabled", .{});
-    // }
-    try translations_step.addError("translations feature removed (GTK only)", .{});
+    // update-translations does what it sounds like and updates the "pot"
+    // files. These should be committed to the repo.
+    if (i18n) |v| {
+        translations_step.dependOn(v.update_step);
+    } else {
+        try translations_step.addError("cannot update translations when i18n is disabled", .{});
+    }
 }

@@ -4374,18 +4374,18 @@ pub fn finalize(self: *Config) !void {
     // Apprt-specific defaults
     switch (build_config.app_runtime) {
         .none => {},
-        // .gtk => {  // Removed: GTK only
-        //     switch (self.@"gtk-single-instance") {
-        //         .true, .false => {},
-        //
-        //         // For detection, we assume single instance unless we're
-        //         // in a CLI environment, then we disable single instance.
-        //         .detect => self.@"gtk-single-instance" = if (probable_cli)
-        //             .false
-        //         else
-        //             .true,
-        //     }
-        // },
+        .gtk => {
+            switch (self.@"gtk-single-instance") {
+                .true, .false => {},
+
+                // For detection, we assume single instance unless we're
+                // in a CLI environment, then we disable single instance.
+                .detect => self.@"gtk-single-instance" = if (probable_cli)
+                    .false
+                else
+                    .true,
+            }
+        },
     }
 
     // If we have the special value "inherit" then set it to null which
