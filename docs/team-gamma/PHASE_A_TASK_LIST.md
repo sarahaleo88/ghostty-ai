@@ -59,7 +59,7 @@ ls -la macos/Ghostty.xcodeproj/
 | Property | Value |
 |----------|-------|
 | **ID** | G1.2 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[x] DONE` |
 | **Estimated Time** | 1 hour |
 | **Prerequisites** | G1.1 |
 | **Deliverable** | `docs/team-gamma/W1_G1.2_Intel_Code_Inventory.md` |
