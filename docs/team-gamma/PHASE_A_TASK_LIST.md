@@ -120,13 +120,15 @@ rg "ghostty_" macos/Sources/ --type swift
 | Property | Value |
 |----------|-------|
 | **ID** | G1.4 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[!] BLOCKED` |
 | **Estimated Time** | 2 hours |
 | **Prerequisites** | A1.5 (Alpha build.zig hard-lock) |
 | **Deliverable** | Modified `macos/Ghostty.xcodeproj/project.pbxproj` |
 
 ### Objective
 Configure Xcode project to build only for arm64 architecture.
+
+**Blocked:** Awaiting A1.5 (Alpha build.zig hard-lock) confirmation.
 
 ### Files/Paths to Modify
 - `macos/Ghostty.xcodeproj/project.pbxproj`
@@ -150,13 +152,15 @@ xcodebuild -project macos/Ghostty.xcodeproj -scheme Ghostty -arch arm64 build
 | Property | Value |
 |----------|-------|
 | **ID** | G1.5 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[!] BLOCKED` |
 | **Estimated Time** | 4 hours |
 | **Prerequisites** | B1.11 (Beta Wave 1 Gate) |
 | **Deliverable** | `docs/team-gamma/W1_G1.5_P0_Acceptance_Report.md` |
 
 ### Objective
 Execute full P0 (basic functionality) acceptance testing to ensure app launches and basic I/O works.
+
+**Blocked:** Awaiting B1.11 (Beta Wave 1 Gate) confirmation.
 
 ### P0 Test Cases
 | ID | Test | Expected Result |
@@ -188,13 +192,15 @@ open zig-out/Ghostty.app
 | Property | Value |
 |----------|-------|
 | **ID** | G1.6 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[!] BLOCKED` |
 | **Estimated Time** | 1 hour |
 | **Prerequisites** | G1.5 |
 | **Deliverable** | `docs/team-gamma/W1_G1.6_Chinese_Input_Report.md` |
 
 ### Objective
 Verify Chinese input methods work correctly in the terminal.
+
+**Blocked:** Awaiting G1.5 (P0 acceptance build + results).
 
 ### Test Cases
 - [ ] System Pinyin input
@@ -216,13 +222,15 @@ Verify Chinese input methods work correctly in the terminal.
 | Property | Value |
 |----------|-------|
 | **ID** | G1.7 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[!] BLOCKED` |
 | **Estimated Time** | 2 hours |
 | **Prerequisites** | G1.5 |
 | **Deliverable** | `docs/team-gamma/W1_G1.7_Basic_Regression_Report.md` |
 
 ### Objective
 Verify basic macOS app functionality has not regressed.
+
+**Blocked:** Awaiting G1.5 (P0 acceptance build + results).
 
 ### Test Cases
 - [ ] New Window (Cmd+N)
@@ -354,13 +362,15 @@ zig build -Doptimize=ReleaseFast
 | Property | Value |
 |----------|-------|
 | **ID** | G2.6 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[!] BLOCKED` |
 | **Estimated Time** | 2 hours |
 | **Prerequisites** | B2.11 (Beta Wave 2 Gate) |
 | **Deliverable** | Test report in G2.9 document |
 
 ### Objective
 Test split and tab functionality works correctly.
+
+**Blocked:** Awaiting B2.11 (Beta Wave 2 Gate) confirmation.
 
 ### Test Cases
 | Function | Shortcut | Expected |
@@ -382,13 +392,15 @@ Test split and tab functionality works correctly.
 | Property | Value |
 |----------|-------|
 | **ID** | G2.7 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[!] BLOCKED` |
 | **Estimated Time** | 1 hour |
 | **Prerequisites** | B2.11 |
 | **Deliverable** | Test report in G2.9 document |
 
 ### Objective
 Verify rendering on external displays with various DPI settings.
+
+**Blocked:** Awaiting B2.11 (Beta Wave 2 Gate) confirmation.
 
 ### Test Cases
 - [ ] Built-in Retina display
@@ -407,13 +419,15 @@ Verify rendering on external displays with various DPI settings.
 | Property | Value |
 |----------|-------|
 | **ID** | G2.8 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[!] BLOCKED` |
 | **Estimated Time** | 8 hours (background) |
 | **Prerequisites** | B2.11 |
 | **Deliverable** | `docs/team-gamma/stability/W2_G2.8_8h_Stability_Log.md` |
 
 ### Objective
 Run extended stability test to verify no memory leaks or crashes.
+
+**Blocked:** Awaiting B2.11 (Beta Wave 2 Gate) confirmation.
 
 ### Success Criteria
 - Memory usage < 500MB after 8 hours
@@ -448,13 +462,15 @@ echo "Stability test completed!" | tee -a $LOG_FILE
 | Property | Value |
 |----------|-------|
 | **ID** | G2.9 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[!] BLOCKED` |
 | **Estimated Time** | 3 hours |
 | **Prerequisites** | G2.6, G2.7, G2.8 |
 | **Deliverable** | `docs/team-gamma/W2_G2.9_P1_Acceptance_Report.md` |
 
 ### Objective
 Execute full P1 acceptance testing suite.
+
+**Blocked:** Awaiting G2.6/G2.7/G2.8 completion (B2.11 gate required).
 
 ### P1 Test Cases
 | ID | Test | Expected | Status |
@@ -476,13 +492,15 @@ Execute full P1 acceptance testing suite.
 | Property | Value |
 |----------|-------|
 | **ID** | G2.10 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[!] BLOCKED` |
 | **Estimated Time** | 2 hours |
 | **Prerequisites** | G2.9 |
 | **Deliverable** | `docs/team-gamma/W2_G2.10_UX_Regression_Report.md` |
 
 ### Objective
 Verify user experience is consistent with upstream Ghostty.
+
+**Blocked:** Awaiting G2.9 completion.
 
 ### Test Areas
 - [ ] App launch time
