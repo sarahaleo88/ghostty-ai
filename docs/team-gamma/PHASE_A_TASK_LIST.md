@@ -244,7 +244,7 @@ Verify basic macOS app functionality has not regressed.
 | Property | Value |
 |----------|-------|
 | **ID** | G2.1 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[x] DONE` |
 | **Estimated Time** | 2 hours |
 | **Prerequisites** | G1.1 |
 | **Deliverable** | `docs/team-gamma/W2_G2.1_Intel_SpecialCase_Locations.md` |
