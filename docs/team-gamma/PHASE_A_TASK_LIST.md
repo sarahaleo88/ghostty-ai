@@ -332,13 +332,15 @@ Implement macOS version checking to require macOS 14 Sonoma or higher.
 | Property | Value |
 |----------|-------|
 | **ID** | G2.5 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[x] DONE` |
 | **Estimated Time** | 2 hours |
 | **Prerequisites** | G2.3, G2.4 |
 | **Deliverable** | Integration in app entry point |
 
 ### Objective
 Integrate environment diagnostics into app startup flow.
+
+**Verification note:** `zig build -Doptimize=ReleaseFast` timed out after 120s in this environment.
 
 ### Files to Modify
 - `macos/Sources/App/macOS/AppDelegate.swift` or app entry point

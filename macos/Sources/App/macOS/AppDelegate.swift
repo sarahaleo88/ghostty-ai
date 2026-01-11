@@ -187,6 +187,8 @@ class AppDelegate: NSObject,
             "ApplePressAndHoldEnabled": false,
         ])
 
+        if !runEnvironmentDiagnostics() { return }
+
         // Store our start time
         applicationLaunchTime = ProcessInfo.processInfo.systemUptime
 
@@ -311,6 +313,43 @@ class AppDelegate: NSObject,
                 NSApp.arrangeInFront(nil)
             }
         }
+    }
+
+    private func runEnvironmentDiagnostics() -> Bool {
+        #if !arch(arm64)
+        return failEnvironmentDiagnostics(
+            title: "Unsupported Architecture",
+            message: "Ghostty M2 requires Apple Silicon (arm64) hardware."
+        )
+        #endif
+
+        if isRunningUnderRosetta() {
+            return failEnvironmentDiagnostics(
+                title: "Unsupported Environment",
+                message: "Ghostty M2 must run natively on Apple Silicon. Please install an arm64 build."
+            )
+        }
+
+        if !isSupportedMacOSVersion() {
+            return failEnvironmentDiagnostics(
+                title: "macOS Version Too Old",
+                message: "Ghostty M2 requires macOS 14 or newer. Current version: \(macOSVersionString())."
+            )
+        }
+
+        return true
+    }
+
+    private func failEnvironmentDiagnostics(title: String, message: String) -> Bool {
+        Self.logger.warning("Environment diagnostics failed: \(message)")
+        let alert = NSAlert()
+        alert.messageText = title
+        alert.informativeText = message
+        alert.addButton(withTitle: "Quit")
+        alert.alertStyle = .warning
+        alert.runModal()
+        NSApp.terminate(nil)
+        return false
     }
 
     func applicationDidHide(_ notification: Notification) {
