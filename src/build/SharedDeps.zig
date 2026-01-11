@@ -369,7 +369,8 @@ pub fn add(
     step.addIncludePath(b.path("src/stb"));
     step.addCSourceFiles(.{ .files = &.{"src/stb/stb.c"} });
     if (step.rootModuleTarget().os.tag == .linux) {
-        step.addIncludePath(b.path("src/apprt/gtk"));
+        // Removed: GTK include path (Linux only)
+        // step.addIncludePath(b.path("src/apprt/gtk"));
     }
 
     // libcpp is required for various dependencies
@@ -388,9 +389,10 @@ pub fn add(
     }
 
     // Other dependencies, mostly pure Zig
-    if (b.lazyDependency("opengl", .{})) |dep| {
-        step.root_module.addImport("opengl", dep.module("opengl"));
-    }
+    // Removed: opengl dependency (Linux only)
+    // if (b.lazyDependency("opengl", .{})) |dep| {
+    //     step.root_module.addImport("opengl", dep.module("opengl"));
+    // }
     if (b.lazyDependency("vaxis", .{})) |dep| {
         step.root_module.addImport("vaxis", dep.module("vaxis"));
     }
@@ -457,9 +459,10 @@ pub fn add(
             );
         }
 
-        if (self.config.renderer == .opengl) {
-            step.linkFramework("OpenGL");
-        }
+        // Removed: OpenGL framework linking (macOS uses Metal)
+        // if (self.config.renderer == .opengl) {
+        //     step.linkFramework("OpenGL");
+        // }
 
         // Apple platforms do not include libc libintl so we bundle it.
         // This is LGPL but since our source code is open source we are
@@ -484,7 +487,7 @@ pub fn add(
         .freetype = true,
         .@"backend-metal" = target.result.os.tag.isDarwin(),
         .@"backend-osx" = target.result.os.tag == .macos,
-        .@"backend-opengl3" = target.result.os.tag != .macos,
+        .@"backend-opengl3" = false,  // Changed: macOS Metal only
     })) |dep| {
         step.root_module.addImport("dcimgui", dep.module("dcimgui"));
         step.linkLibrary(dep.artifact("dcimgui"));
@@ -548,7 +551,7 @@ pub fn add(
 
         switch (self.config.app_runtime) {
             .none => {},
-            .gtk => try self.addGtkNg(step),
+            // .gtk => try self.addGtkNg(step),  // Removed: GTK only
         }
     }
 
@@ -781,101 +784,17 @@ pub fn addSimd(
 }
 
 /// Creates the resources that can be prebuilt for our dist build.
+/// NOTE: GTK resources have been removed - this function now returns null values
 pub fn gtkNgDistResources(
     b: *std.Build,
 ) struct {
     resources_c: DistResource,
     resources_h: DistResource,
 } {
-    const gresource = @import("../apprt/gtk/build/gresource.zig");
-    const gresource_xml = gresource_xml: {
-        const xml_exe = b.addExecutable(.{
-            .name = "generate_gresource_xml",
-            .root_module = b.createModule(.{
-                .root_source_file = b.path("src/apprt/gtk/build/gresource.zig"),
-                .target = b.graph.host,
-            }),
-        });
-        const xml_run = b.addRunArtifact(xml_exe);
-
-        // Run our blueprint compiler across all of our blueprint files.
-        const blueprint_exe = b.addExecutable(.{
-            .name = "gtk_blueprint_compiler",
-            .root_module = b.createModule(.{
-                .root_source_file = b.path("src/apprt/gtk/build/blueprint.zig"),
-                .target = b.graph.host,
-            }),
-        });
-        blueprint_exe.linkLibC();
-        blueprint_exe.linkSystemLibrary2("gtk4", dynamic_link_opts);
-        blueprint_exe.linkSystemLibrary2("libadwaita-1", dynamic_link_opts);
-
-        for (gresource.blueprints) |bp| {
-            const blueprint_run = b.addRunArtifact(blueprint_exe);
-            blueprint_run.addArgs(&.{
-                b.fmt("{d}", .{bp.major}),
-                b.fmt("{d}", .{bp.minor}),
-            });
-            const ui_file = blueprint_run.addOutputFileArg(b.fmt(
-                "{d}.{d}/{s}.ui",
-                .{
-                    bp.major,
-                    bp.minor,
-                    bp.name,
-                },
-            ));
-            blueprint_run.addFileArg(b.path(b.fmt(
-                "{s}/{d}.{d}/{s}.blp",
-                .{
-                    gresource.ui_path,
-                    bp.major,
-                    bp.minor,
-                    bp.name,
-                },
-            )));
-
-            xml_run.addFileArg(ui_file);
-        }
-
-        break :gresource_xml xml_run.captureStdOut();
-    };
-
-    const generate_c = b.addSystemCommand(&.{
-        "glib-compile-resources",
-        "--c-name",
-        "ghostty",
-        "--generate-source",
-        "--target",
-    });
-    const resources_c = generate_c.addOutputFileArg("ghostty_resources.c");
-    generate_c.addFileArg(gresource_xml);
-    for (gresource.file_inputs) |path| {
-        generate_c.addFileInput(b.path(path));
-    }
-
-    const generate_h = b.addSystemCommand(&.{
-        "glib-compile-resources",
-        "--c-name",
-        "ghostty",
-        "--generate-header",
-        "--target",
-    });
-    const resources_h = generate_h.addOutputFileArg("ghostty_resources.h");
-    generate_h.addFileArg(gresource_xml);
-    for (gresource.file_inputs) |path| {
-        generate_h.addFileInput(b.path(path));
-    }
-
-    return .{
-        .resources_c = .{
-            .dist = "src/apprt/gtk/ghostty_resources.c",
-            .generated = resources_c,
-        },
-        .resources_h = .{
-            .dist = "src/apprt/gtk/ghostty_resources.h",
-            .generated = resources_h,
-        },
-    };
+    _ = b;
+    // GTK resources removed (Linux only)
+    // Return dummy values as this function should not be called on macOS builds
+    @panic("gtkNgDistResources called but GTK support has been removed");
 }
 
 // For dynamic linking, we prefer dynamic linking and to search by

@@ -21,11 +21,12 @@ pub fn init(b: *std.Build, cfg: *const Config) !GhosttyDist {
     // Get the resources we're going to inject into the source tarball.
     const alloc = b.allocator;
     var resources: std.ArrayListUnmanaged(Resource) = .empty;
-    {
-        const gtk = SharedDeps.gtkNgDistResources(b);
-        try resources.append(alloc, gtk.resources_c);
-        try resources.append(alloc, gtk.resources_h);
-    }
+    // GTK resources removed (Linux only)
+    // {
+    //     const gtk = SharedDeps.gtkNgDistResources(b);
+    //     try resources.append(alloc, gtk.resources_c);
+    //     try resources.append(alloc, gtk.resources_h);
+    // }
     {
         const framedata = GhosttyFrameData.distResources(b);
         try resources.append(alloc, framedata.framedata);

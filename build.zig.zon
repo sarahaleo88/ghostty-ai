@@ -64,16 +64,16 @@
 
         // C libs
         .dcimgui = .{ .path = "./pkg/dcimgui", .lazy = true },
-        .fontconfig = .{ .path = "./pkg/fontconfig", .lazy = true },
+        // .fontconfig = .{ .path = "./pkg/fontconfig", .lazy = true },  // Removed: Linux only
         .freetype = .{ .path = "./pkg/freetype", .lazy = true },
-        .gtk4_layer_shell = .{ .path = "./pkg/gtk4-layer-shell", .lazy = true },
+        // .gtk4_layer_shell = .{ .path = "./pkg/gtk4-layer-shell", .lazy = true },  // Removed: Linux only
         .harfbuzz = .{ .path = "./pkg/harfbuzz", .lazy = true },
         .highway = .{ .path = "./pkg/highway", .lazy = true },
         .libintl = .{ .path = "./pkg/libintl", .lazy = true },
         .libpng = .{ .path = "./pkg/libpng", .lazy = true },
         .macos = .{ .path = "./pkg/macos", .lazy = true },
         .oniguruma = .{ .path = "./pkg/oniguruma", .lazy = true },
-        .opengl = .{ .path = "./pkg/opengl", .lazy = true },
+        // .opengl = .{ .path = \"./pkg/opengl\", .lazy = true },  // Removed: Linux only
         .sentry = .{ .path = "./pkg/sentry", .lazy = true },
         .simdutf = .{ .path = "./pkg/simdutf", .lazy = true },
         .utfcpp = .{ .path = "./pkg/utfcpp", .lazy = true },

@@ -88,7 +88,7 @@ rg "TARGET_CPU|TARGET_OS" macos/Sources/ --type swift
 | Property | Value |
 |----------|-------|
 | **ID** | G1.3 |
-| **Status** | `[ ] TODO` |
+| **Status** | `[x] DONE` |
 | **Estimated Time** | 3 hours |
 | **Prerequisites** | None |
 | **Deliverable** | `docs/C_API_SURFACE.md` |

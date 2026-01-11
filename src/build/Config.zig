@@ -13,7 +13,7 @@ const XCFrameworkTarget = @import("xcframework.zig").Target;
 const WasmTarget = @import("../os/wasm/target.zig").Target;
 const expandPath = @import("../os/path.zig").expand;
 
-const gtk = @import("gtk.zig");
+// const gtk = @import("gtk.zig");  // Removed: Linux only
 const GitVersion = @import("GitVersion.zig");
 
 /// Standard build configuration options.
@@ -24,8 +24,8 @@ wasm_target: WasmTarget,
 
 /// Comptime interfaces
 app_runtime: ApprtRuntime = .none,
-renderer: RendererBackend = .opengl,
-font_backend: FontBackend = .freetype,
+renderer: RendererBackend = .metal,  // Changed from .opengl (macOS Metal only)
+font_backend: FontBackend = .coretext,  // Changed from .freetype (macOS native)
 
 /// Feature flags
 x11: bool = false,
@@ -96,10 +96,8 @@ pub fn init(b: *std.Build, appVersion: []const u8) !Config {
     // one exists so this is hardcoded.
     const wasm_target: WasmTarget = .browser;
 
-    // Determine whether GTK supports X11 and Wayland. This is always safe
-    // to run even on non-Linux platforms because any failures result in
-    // defaults.
-    const gtk_targets = gtk.targets(b);
+    // Removed: GTK targets detection (Linux only)
+    // const gtk_targets = gtk.targets(b);
 
     // We use env vars throughout the build so we grab them immediately here.
     var env = try std.process.getEnvMap(b.allocator);
@@ -185,13 +183,13 @@ pub fn init(b: *std.Build, appVersion: []const u8) !Config {
         bool,
         "gtk-wayland",
         "Enables linking against Wayland libraries when using the GTK rendering backend.",
-    ) orelse gtk_targets.wayland;
+    ) orelse false;  // Removed: GTK Linux only
 
     config.x11 = b.option(
         bool,
         "gtk-x11",
         "Enables linking against X11 libraries when using the GTK rendering backend.",
-    ) orelse gtk_targets.x11;
+    ) orelse false;  // Removed: GTK Linux only
 
     config.i18n = b.option(
         bool,
@@ -456,14 +454,10 @@ pub fn init(b: *std.Build, appVersion: []const u8) !Config {
             _ = b.systemIntegrationOption(dep, .{ .default = false });
         }
 
-        // These are dynamic libraries we default to true, preferring
-        // to use system packages over building and installing libs
-        // as they require additional ldconfig of library paths or
-        // patching the rpath of the program to discover the dynamic library
-        // at runtime
-        for (&[_][]const u8{"gtk4-layer-shell"}) |dep| {
-            _ = b.systemIntegrationOption(dep, .{ .default = true });
-        }
+        // Removed: gtk4-layer-shell (Linux only)
+        // for (&[_][]const u8{"gtk4-layer-shell"}) |dep| {
+        //     _ = b.systemIntegrationOption(dep, .{ .default = true });
+        // }
     }
 
     return config;
