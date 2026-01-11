@@ -1,0 +1,31 @@
+# CODEOWNERS for Ghostty M2 parallel development (Wave-parallel)
+# Replace @ghostty-m2/<team> with your real GitHub teams or usernames.
+
+# --- Alpha: Infrastructure & Build ---
+/build.zig                         @ghostty-m2/alpha
+/.github/                          @ghostty-m2/alpha
+/scripts/                          @ghostty-m2/alpha
+/UPSTREAM_BASE.md                  @ghostty-m2/alpha
+/TOOLCHAIN.lock.md                 @ghostty-m2/alpha
+/PRUNING_CONTRACT.md               @ghostty-m2/alpha
+/REMOVED_FEATURES.md               @ghostty-m2/alpha
+/docs/QUARANTINE_REGISTRY.md       @ghostty-m2/alpha
+/docs/adr/                         @ghostty-m2/alpha
+
+# --- Beta: Core Zig Pruning ---
+/src/renderer/                     @ghostty-m2/beta
+/src/font/                         @ghostty-m2/beta
+/pkg/                              @ghostty-m2/beta
+/src/apprt/                        @ghostty-m2/beta
+/docs/C_API_SURFACE.md             @ghostty-m2/beta
+
+# --- Gamma: Frontend & Integration ---
+/macos/                            @ghostty-m2/gamma
+
+# --- Shared / Frozen surfaces ---
+/include/ghostty.h                 @ghostty-m2/beta @ghostty-m2/gamma
+
+# Never Touch Zone: require at least Alpha + owning team review for any change
+/src/terminal/                     @ghostty-m2/alpha @ghostty-m2/beta @ghostty-m2/gamma
+/src/termio/                       @ghostty-m2/alpha @ghostty-m2/beta @ghostty-m2/gamma
+/src/unicode/                      @ghostty-m2/alpha @ghostty-m2/beta @ghostty-m2/gamma
